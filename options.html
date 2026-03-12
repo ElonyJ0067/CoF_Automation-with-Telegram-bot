@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoFoundersLab Automation — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-header">
+      <h1 class="page-title">CoFoundersLab Automation</h1>
+      <p class="page-desc">Page range, delay, and message template.</p>
+    </header>
+
+    <main class="main">
+      <section class="panel panel-basics">
+        <h2 class="panel-title">Basics</h2>
+        <div class="fields-row">
+          <div class="field">
+            <label class="field-label" for="pageFrom">From page</label>
+            <input type="number" id="pageFrom" min="1" value="7" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="pageTo">To page</label>
+            <input type="number" id="pageTo" min="1" value="20" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="delaySeconds">Delay (sec)</label>
+            <input type="number" id="delaySeconds" min="0" max="300" step="0.1" value="30" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel panel-template">
+        <h2 class="panel-title">Message template</h2>
+        <p class="panel-hint">Use <code>{{name}}</code> for the person’s first name.</p>
+        <textarea id="template" rows="5" placeholder="Hi {{name}},&#10;&#10;I would love to connect..."></textarea>
+      </section>
+
+      <section class="panel panel-monitor">
+        <h2 class="panel-title">New Member Monitor</h2>
+        <p class="panel-hint">Automatically check page 1 for new members and send them messages.</p>
+        
+        <div class="field">
+          <label class="field-label" for="newMemberCheckInterval">Check interval (minutes)</label>
+          <input type="number" id="newMemberCheckInterval" min="1" max="1440" step="1" value="30" />
+          <p class="field-hint">How often to check for new members (minimum: 1 minute for testing, recommended: 30+ minutes)</p>
+        </div>
+        
+        <div class="option-row">
+          <button type="button" id="clearSeenProfiles" class="btn btn-ghost">Clear seen profiles</button>
+          <button type="button" id="viewContactHistory" class="btn btn-ghost">View contact history</button>
+        </div>
+      </section>
+
+      <section class="panel panel-telegram">
+        <h2 class="panel-title">Messages Monitor + Telegram Alerts</h2>
+        <p class="panel-hint">Get instant Telegram alerts when someone messages you.</p>
+        
+        <div class="field">
+          <label class="field-label" for="telegramBotToken">Telegram Bot Token</label>
+          <input type="text" id="telegramBotToken" placeholder="1234567890:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw" />
+          <p class="field-hint">Get from @BotFather on Telegram</p>
+        </div>
+        
+        <div class="field">
+          <label class="field-label" for="telegramChatId">Telegram Chat ID</label>
+          <input type="text" id="telegramChatId" placeholder="123456789" />
+          <p class="field-hint">Your personal chat ID</p>
+        </div>
+        
+        <div class="field">
+          <label class="field-label" for="messagesCheckInterval">Check interval (minutes)</label>
+          <input type="number" id="messagesCheckInterval" min="1" max="1440" step="1" value="5" />
+          <p class="field-hint">How often to check for new messages (recommended: 5 minutes)</p>
+        </div>
+        
+        <div class="option-row">
+          <button type="button" id="testTelegram" class="btn btn-ghost">Test Telegram Alert</button>
+          <button type="button" id="clearSeenConversations" class="btn btn-ghost">Clear seen conversations</button>
+        </div>
+      </section>
+
+      <section class="panel panel-timing">
+        <h2 class="panel-title">Timing</h2>
+
+        <div class="block">
+          <h3 class="block-title">Page &amp; navigation</h3>
+          <div class="fields-row fields-row-3">
+            <div class="field">
+              <label class="field-label" for="beforeNextPageSeconds">Before next page (s)</label>
+              <input type="number" id="beforeNextPageSeconds" min="0" max="30" step="0.5" value="2" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="pageReadyInitialSeconds">Ready initial (s)</label>
+              <input type="number" id="pageReadyInitialSeconds" min="0" max="5" step="0.1" value="0.5" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="pageReadyTimeoutSeconds">Ready timeout (s)</label>
+              <input type="number" id="pageReadyTimeoutSeconds" min="0" max="60" step="1" value="15" />
+            </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <h3 class="block-title">Per message (ms)</h3>
+          <div class="fields-row fields-row-4">
+            <div class="field">
+              <label class="field-label" for="scrollBeforeConnectMs">After scroll</label>
+              <input type="number" id="scrollBeforeConnectMs" min="0" max="2000" step="10" value="150" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="afterConnectClickMs">After connect</label>
+              <input type="number" id="afterConnectClickMs" min="0" max="2000" step="10" value="400" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="messageInputWaitMs">Before send</label>
+              <input type="number" id="messageInputWaitMs" min="0" max="2000" step="10" value="300" />
+            </div>
+            <div class="field">
+              <label class="field-label" for="afterCloseModalMs">After close</label>
+              <input type="number" id="afterCloseModalMs" min="0" max="2000" step="10" value="100" />
+            </div>
+          </div>
+        </div>
+
+        <div class="option-row option-row-two">
+          <label class="option-tick">
+            <input type="checkbox" id="delayJitterOn" checked />
+            <span class="option-label">Randomize delay (recommended)</span>
+          </label>
+          <label class="option-tick">
+            <input type="checkbox" id="retryMissedOn" checked />
+            <span class="option-label">Retry missed</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel panel-templates">
+        <h2 class="panel-title">Saved templates</h2>
+        <p class="panel-hint">Save and switch between templates.</p>
+        <div class="template-list" id="templateList"></div>
+        <div class="add-row">
+          <input type="text" id="newTemplateName" placeholder="Template name" />
+          <button type="button" id="saveTemplate">Save current as new</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <button type="button" id="save" class="btn btn-primary">Save settings</button>
+      <button type="button" id="restoreDefaults" class="btn btn-ghost">Restore defaults</button>
+      <span id="status" class="status"></span>
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

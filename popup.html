@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoFoundersLab Automation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup">
+    <h1>Message Automation</h1>
+    <div class="status" id="status">Ready</div>
+    <div class="actions">
+      <button type="button" id="start" class="btn-primary">Start</button>
+      <button type="button" id="stop" class="btn-secondary">Stop</button>
+    </div>
+    <button type="button" id="dryRun" class="btn-dry">Preview</button>
+    <div class="dry-result" id="dryResult"></div>
+    
+    <div class="section">
+      <h2>Background Features</h2>
+      
+      <div class="feature">
+        <label class="toggle-label">
+          <input type="checkbox" id="sessionKeeper" />
+          <span>Session Keeper (prevents logout)</span>
+        </label>
+        <div class="feature-status" id="sessionStatus">Checking...</div>
+      </div>
+      
+      <div class="feature">
+        <label class="toggle-label">
+          <input type="checkbox" id="newMemberMonitor" />
+          <span>New Member Monitor</span>
+        </label>
+        <div class="feature-status" id="monitorStatus">Checking...</div>
+        <button type="button" id="checkNow" class="btn-test">Check Now (Test)</button>
+      </div>
+      
+      <div class="feature">
+        <label class="toggle-label">
+          <input type="checkbox" id="messagesMonitor" />
+          <span>Messages Monitor + Telegram Alerts</span>
+        </label>
+        <div class="feature-status" id="messagesStatus">Checking...</div>
+        <button type="button" id="checkMessages" class="btn-test">Check Messages (Test)</button>
+      </div>
+      
+      <button type="button" id="viewHistory" class="btn-link">View Contact History</button>
+    </div>
+    
+    <a href="options.html" target="_blank" class="link">Settings</a>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

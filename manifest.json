@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "CoFoundersLab Message Automation",
+  "version": "2.0.0",
+  "description": "Automate messaging on CoFoundersLab search pages with page range and custom templates.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs", "alarms"],
+  "host_permissions": ["https://cofounderslab.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://cofounderslab.com/search*", "https://cofounderslab.com/messages*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
